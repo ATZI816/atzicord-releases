@@ -1,19 +1,19 @@
 {
-  "version": "1.0.7",
-  "tag": "v1.0.7",
-  "title": "Atzicord 1.0.7 - live badges, publishing fixes, DiscordLock and Theme Library fixes",
+  "version": "1.0.8",
+  "tag": "v1.0.8",
+  "title": "Atzicord 1.0.8 - cloud backups, badges in Discord's badge panels, badge library",
   "notes": "",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "673d641b6664c845850dd3e103d47e7fdc98cb0903d7e62ea03483f9e8e1316e",
+    "patcher.js": "6ad5ed33db7281ce4c7dada8146eb73bc83778be478707fa56b59b66b2442a0a",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "491a8503ea70e527c224a54d7d1ff1b64d5caf2cf902fe93e7681f637a8f30c3",
+    "preload.js": "f6bcd2b3861fe7f9d81a478978539f5a48ea48e41c34ae6ed3585ed498383c87",
     "renderer.css": "8dc26202f47dd31237f7e6b2c237cc640e727be0e9c0dce771fc6a0844454756",
-    "renderer.js": "472e401d6e606b3b69d86db21234cdf99c7ba4fc2c4f97c714679ad99d1f4807",
+    "renderer.js": "9bb12811bf073c50537eb3a18d4147b9c22038b2d65e30788a1c04d88a986f1a",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "YcY4911Skg3HKQankaeLvy/muNoLOdYN39NWWp3UhNehwaOQNo5qYdbGnEBJkJLlzNB2maEw/K9yD8sIsjkJBw=="
+  "signature": "e2E2uzumkDx5QsjBQUBhQkaQKepLCKw1SaGvT3mN3G2xnHL7DM3j7m9uj/fOQqnd/u9i/samWNh8s5xojWuZBQ=="
 }
