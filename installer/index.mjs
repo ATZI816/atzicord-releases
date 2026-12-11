@@ -17,7 +17,7 @@ import { join, dirname } from "path";
 import { promisify } from "util";
 import { fileURLToPath } from "url";
 
-import { findDiscordInstalls, getStatus, installInto, isInjected, uninstallFrom } from "./inject.mjs";
+import { detectOtherMod, findDiscordInstalls, getStatus, installInto, isInjected, uninstallFrom } from "./inject.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -293,7 +293,8 @@ const server = createServer(async (req, res) => {
                 channel: i.channel,
                 appDir: i.appDir,
                 status: getStatus(i),
-                injected: isInjected(i)
+                injected: isInjected(i),
+                otherMod: detectOtherMod(i)
             }));
         } catch { }
         const running = await runningDiscordImages();

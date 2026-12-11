@@ -35,7 +35,7 @@
  *   node installer/inject.mjs uninstall [--dry] [--channel=stable]
  */
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "fs";
 import { join } from "path";
 import { homedir } from "os";
 
@@ -130,17 +130,53 @@ const kindOf = path => {
     }
 };
 
+/*
+ * Other client mods (Vencord, Equicord, BetterDiscord, …) use the same trick: they rename Discord's
+ * real app.asar to _app.asar and drop a tiny loader asar in its place. Treating that loader as
+ * "Discord" made the old migration delete the REAL _app.asar and keep the loader, so Atzicord then
+ * booted the other mod inside itself (two mods registering the same IPC handlers → crash).
+ * A real Discord app.asar is several MB; a mod loader is a few KB that just require()s the mod.
+ */
+const LOADER_MAX_BYTES = 1024 * 1024;
+const KNOWN_MODS = [
+    ["vencord", "Vencord"], ["equicord", "Equicord"], ["betterdiscord", "BetterDiscord"],
+    ["replugged", "Replugged"], ["moonlight", "Moonlight"], ["shelter", "Shelter"], ["kernel", "Kernel"]
+];
+
+/** If `path` is another mod's loader asar, returns the mod's name (or "another client mod"); else null. */
+export function modLoaderName(path) {
+    if (kindOf(path) !== "file") return null;
+    let size;
+    try { size = statSync(path).size; } catch { return null; }
+    if (size > LOADER_MAX_BYTES) return null;
+    let text = "";
+    try { text = readFileSync(path, "latin1").toLowerCase(); } catch { return null; }
+    if (text.includes("atzicord")) return null;
+    for (const [needle, name] of KNOWN_MODS) if (text.includes(needle)) return name;
+    return text.includes("require(") ? "another client mod" : null;
+}
+
+/** Name of another mod currently hooked into this install, if any. */
+export function detectOtherMod(install) {
+    return modLoaderName(install.asar) ?? modLoaderName(join(install.resourcesDir, BACKUP_ASAR));
+}
+
 /**
  * patched  — stub folder + backup asar + payload all present (Atzicord loads)
+ * othermod — another mod's loader sits in app.asar; the real asar is _app.asar (install replaces it)
+ * broken   — _app.asar is another mod's loader: Discord's real app files are gone (reinstall Discord)
  * legacy   — old injector state: vanilla asar still in place, payload ignored
  * vanilla  — untouched Discord
  * partial  — something is missing; install will repair it
  */
 export function getStatus(install) {
     const asarKind = kindOf(install.asar);
-    const backup = existsSync(join(install.resourcesDir, BACKUP_ASAR));
+    const backupPath = join(install.resourcesDir, BACKUP_ASAR);
+    const backup = existsSync(backupPath);
     const payload = existsSync(join(install.resourcesDir, PAYLOAD_DIR, "patcher.js"));
 
+    if (backup && modLoaderName(backupPath)) return "broken";
+    if (asarKind === "file" && modLoaderName(install.asar)) return "othermod";
     if (asarKind === "dir" && backup && payload) return "patched";
     if (asarKind === "file" && backup) return "legacy";
     if (asarKind === "file") return "vanilla";
@@ -188,7 +224,21 @@ export function installInto(install, distDir, { dry = false } = {}) {
     const backupPath = join(install.resourcesDir, BACKUP_ASAR);
     const status = getStatus(install);
 
-    if (status === "patched") {
+    if (status === "broken") {
+        // never "repair" this: _app.asar is a mod loader, so Discord's own files are already gone
+        throw new Error(`Discord's original files are missing — ${modLoaderName(backupPath)} replaced them. Uninstall Discord, reinstall it from discord.com, then run this installer again.`);
+    }
+
+    if (status === "othermod") {
+        // another mod's loader is in app.asar and the real Discord asar is _app.asar: drop only the loader
+        const mod = modLoaderName(install.asar);
+        if (!existsSync(backupPath)) {
+            throw new Error(`${mod} is installed but Discord's original files (_app.asar) are missing. Reinstall Discord from discord.com, then run this installer again.`);
+        }
+        steps.push(`${mod} was installed here — removing its loader so it doesn't run alongside Atzicord (Discord's own files are kept)`);
+        if (!dry) rmSync(install.asar, { force: true });
+        writeStub(install, steps, dry);
+    } else if (status === "patched") {
         steps.push("existing Atzicord injection detected — refreshing payload");
     } else if (status === "legacy") {
         // old injector copied app.asar -> _app.asar but left the vanilla
@@ -196,7 +246,8 @@ export function installInto(install, distDir, { dry = false } = {}) {
         steps.push("migrating old-style injection (vanilla app.asar was shadowing the payload)");
         if (!dry) {
             // keep whichever asar is current: if Discord updated since the
-            // copy was made the live app.asar is newer — prefer it.
+            // copy was made the live app.asar is newer — prefer it. (Both are real Discord asars here:
+            // a mod loader on either side is caught above as "othermod"/"broken", never deleted over.)
             if (statSync(install.asar).size !== statSync(backupPath).size) {
                 rmSync(backupPath, { force: true });
                 renameSync(install.asar, backupPath);

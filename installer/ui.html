@@ -633,6 +633,7 @@
         let lastLogs = [];
 
         const $ = id => document.getElementById(id);
+        const escapeText = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
         function showPage(name) {
             for (const p of document.querySelectorAll(".page")) p.classList.remove("show");
@@ -703,7 +704,13 @@
             const stateRow = $("envState");
             if (first) {
                 stateRow.style.display = "flex";
-                if (first.injected) {
+                if (first.status === "broken") {
+                    stateRow.innerHTML =
+                        `<span class="pill warn">REINSTALL DISCORD</span> Discord's original files were replaced by <b>${escapeText(first.otherMod || "another mod")}</b> and are missing. Uninstall Discord, reinstall it from discord.com, then run this installer again.`;
+                } else if (first.status === "othermod") {
+                    stateRow.innerHTML =
+                        `<span class="pill warn">${escapeText((first.otherMod || "Other mod").toUpperCase())} FOUND</span> <b>${escapeText(first.otherMod || "Another client mod")}</b> is installed. Installing Atzicord replaces it (only one mod can run at a time) — Discord's own files are kept.`;
+                } else if (first.injected) {
                     stateRow.innerHTML =
                         `<span class="pill info">ALREADY INJECTED</span> This install already runs <b>Atzicord</b> — installing again simply refreshes it.`;
                 } else if (first.status === "legacy") {
