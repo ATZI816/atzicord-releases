@@ -1,2 +1,4 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
+# build output is signed byte-for-byte: never let git rewrite line endings
+dist/** -text

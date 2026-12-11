@@ -1,17 +1,19 @@
 {
-  "version": "1.0.5",
-  "tag": "v1.0.5",
-  "title": "Atzicord 1.0.5 - automatic updates + instant announcements",
-  "notes": "Updates now install from Settings > Updater (or automatically), and announcements arrive within seconds.",
+  "version": "1.0.6",
+  "tag": "v1.0.6",
+  "title": "Atzicord 1.0.6 - 38 new plugins, faster startup",
+  "notes": "38 new plugins (all off by default), much faster startup, fixed core patches.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "3c7baa6cb2f6ae15bc8222ba4ad4bee5dabe13e57068ddacfae3c5b415e76f7c",
+    "patcher.js": "22ad204596ab0f40b26a43d2419742c043e776cdcee2f094e50992f0340630fe",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
     "preload.js": "491a8503ea70e527c224a54d7d1ff1b64d5caf2cf902fe93e7681f637a8f30c3",
-    "renderer.css": "1f7afbb0df36ca4dffb82cfe183ec1cd98264057e277682b8ffd030b1b06ecb0",
-    "renderer.js": "6ff0cd185da1993a8b7786eabcc85e9281bad257f4c336e96b008ae702e0605e",
-    "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836"
+    "renderer.css": "8dc26202f47dd31237f7e6b2c237cc640e727be0e9c0dce771fc6a0844454756",
+    "renderer.js": "4a35fb5371e1eade851697c02c34a847ba7f8d9466cebb6794ce8bfdd83b3d97",
+    "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
+    "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
+    "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "7nipkNYldrmX6YSaugWvEDBMMq6P1J5nsy3cv+l2rOP2gqjY/ayICYB8lEg5Bn2kpypk1fZoqiBnwtsoeIy1Ag=="
+  "signature": "XLp57meRyUWDYOK47f0R5wpBFlslXWqpSIczvOgH/R4uBQzeGQCnZPWfECiluxLFxl8nOWdBuXHMFgF+4cJnBQ=="
 }
