@@ -1,19 +1,19 @@
 {
-  "version": "1.0.12",
-  "tag": "v1.0.12",
-  "title": "Atzicord 1.0.12 - purple Discord icon",
+  "version": "1.0.13",
+  "tag": "v1.0.13",
+  "title": "Atzicord 1.0.13 - plugin toggle fix",
   "notes": "",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "78e0b50133f7b37eaa69840799913858b01341d925e8c0732f9984595c5d92f5",
+    "patcher.js": "5efd60a7409a4b9c76d9ac4dd3dd7503ebe79b0e9027723204c015c4cd4e3b74",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "b424d3ff89fd4ff19355017def501e1a60498acce6410792bd9bc656fe3e0951",
+    "preload.js": "a6456e6eb136d86b52792250f2a3002a268be48ba197fa8032e097ceb09f3277",
     "renderer.css": "8dc26202f47dd31237f7e6b2c237cc640e727be0e9c0dce771fc6a0844454756",
-    "renderer.js": "1b71b092ec2f42ecaa3a8264b7088b14e0a54bf00a1656c074f799d7115be47e",
+    "renderer.js": "1d9bc8acd7347962cc4098dec0222c1d4e4d15c227bab978b42071c41a86cb78",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "VgVxi/xa7KG+RNkxg31ryW8n2EIc0S1GtiNp58dthw5UxGM+WKWwzmspdjkSQc4Yy6TmEPMgmYA0DzNxta45Cw=="
+  "signature": "mUdgYSWcBJqs2VWZllQktCOKXaIQxM+CnP2FImI8cmWUxzbnVaaqwZ3Rqyz3CwJSGocrge/gJY4dnzjA44TYCw=="
 }
