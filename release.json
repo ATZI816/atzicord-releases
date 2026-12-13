@@ -1,19 +1,19 @@
 {
-  "version": "1.0.14",
-  "tag": "v1.0.14",
-  "title": "Atzicord 1.0.14 - browser extension",
+  "version": "1.0.15",
+  "tag": "v1.0.15",
+  "title": "Atzicord 1.0.15 - activity badges, Opal badge viewer, relaunch fixes",
   "notes": "",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "39292175cdee8ede7e824d0d65017af1a86131b3461891f354293abaf9dcdcef",
+    "patcher.js": "0869cec6091af7f6d51a0be053485dde1086411c3a7458b4b98c008ef6384e13",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
     "preload.js": "4892512757fd1d7bf0e76e332d2c18d70d10d9861ebea06027c48b74cc062a52",
     "renderer.css": "8dc26202f47dd31237f7e6b2c237cc640e727be0e9c0dce771fc6a0844454756",
-    "renderer.js": "106349a4976b9888fad212624fa6b70c4c98c67db0a3cf645403f3eb21b1bfad",
+    "renderer.js": "fe7a3247aafc760495df8b11771f892adf0901fc2ca1e9b428bfc00356eea44f",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "KOPJg+QWXlHiVkR4krwFMTXW9hB0syEhZQ+3tbcw+duTMIQU95u9F5cBAoq9TD8kPgF7oZRly8UqA5/6szGZDQ=="
+  "signature": "zr1PzEfmfi76GoiDMROBr7MH1jSzRhZ1U2XDfqOODol3dtUxSd/Ia9V5mbADdFL5xemn0d/OHZf1mOnIEH8dDA=="
 }
