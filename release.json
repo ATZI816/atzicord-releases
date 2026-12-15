@@ -1,19 +1,19 @@
 {
-  "version": "1.0.20",
-  "tag": "v1.0.20",
-  "title": "Atzicord 1.0.20 - hotfix: Fake Deafen crash and send fix",
-  "notes": "Fixes the 1.0.19 crash for Fake Mute/Deafen users and restores the fake state reaching other people. Verified live against the voice server.",
+  "version": "1.0.21",
+  "tag": "v1.0.21",
+  "title": "Atzicord 1.0.21: AtziCrypt, QuestOrbs, 20 new plugins, new badges",
+  "notes": "The big overnight update. AtziCrypt: end-to-end club-encrypted messages readable only on Atzicord (PC + mobile). QuestOrbs + GameBadgeBooster: farm real Orbs and Game Time/Variety badges. New badges to spoof: The Void 10-tier ladder, tiered Gifting, Last Meadow. 20 new plugins: VoiceLeveler, StreamZoomFill, VCTextNotif, PrevNames, SelfDestruct, ReactionLogger, TypingIndicators, SaveProfile, StatusCountdown, FreeFav, BigFileUpload, PluginHub, FastRender (makes Discord faster), EmbedFix, ShowAllBadges, CopyMentions, WpmTracker, AutoChannelSidebar, LayoutFixer, Greentext, DoubleEmoji. Animated avatar support. Everything new is default-off and event-driven - zero idle cost on low-end PCs.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "9e2c454c7a8e89da8d5d538579789875b00b20c40c4dd381ab74b99a435e3cc2",
+    "patcher.js": "22be34f62d49607b97b2b8bdb01b7a4eb8a51f421a07d5dbcd2c47274767bf5c",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "58af69c01681ed7ffa7798242d758ae5abc98304c38ee6375ad6ff5362907db6",
-    "renderer.css": "84e330fe775a24b16cd61e34933614674b0db950a0d1db790389fa33e4820a0d",
-    "renderer.js": "43b9138b00e4fb178eef80489df348c3d1d8a67e9cbc8601a9369d97a44800b5",
+    "preload.js": "ce3981c63dac6894411f4a76146a4d89ead5fbfa6a14b438592456872138a783",
+    "renderer.css": "6576346e82e9c776247ef24a3e633ed12cb948ac92636582059d29bd31875b1f",
+    "renderer.js": "d9f71574525102832296e2cdd22f3b443412be20fbf6e3c843c8a7aea966c960",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "4mySnmbNSWemMx0aHD+H7pscauqjNZKb3QAGWjAfLQfkSK/Iyv86RZLLe+ytH4cG/aYeMntOEGkzh+BqEpReBw=="
+  "signature": "VEhBkqIpVm8ueCiXoDP1JtvlxmUZPgyJANuRgbwFmMJ/VggXkD0vXKA6yik7h6EWoEXse0berUvnfG5rE71CAw=="
 }
