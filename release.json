@@ -1,19 +1,19 @@
 {
-  "version": "1.0.16",
-  "tag": "v1.0.16",
-  "title": "Atzicord 1.0.16 - SmoothType start fix, clearer plugin errors",
-  "notes": "",
+  "version": "1.0.17",
+  "tag": "v1.0.17",
+  "title": "Atzicord 1.0.17 - uninstall button, update-proof injection, lighter on low-end PCs",
+  "notes": "One-click Uninstall in the installer and AtzicordSetup. Atzicord now survives Discord updates by copying itself into each new version, and falls back to plain Discord instead of crashing if files go missing. Lower memory on low-end PCs (background cleanup on by default). FakeMuteAndDeafen and SoundPad uploads fixed.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "874c4bb5b993990a1e6de2894dea663199946299813e6a7e749fe38184143398",
+    "patcher.js": "a9c054bc033f232f84b3effcbb70d22045a9172a854c4c38902407015a62dac7",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "473dddcea36dadfe0277e333459f5a1dc48a9db631930c95f73f452510775077",
+    "preload.js": "e9813c701b30eba73559ec86a016faa8135b39de6c8532e956287b613bca34ba",
     "renderer.css": "8dc26202f47dd31237f7e6b2c237cc640e727be0e9c0dce771fc6a0844454756",
-    "renderer.js": "841430aa969e9b2e7d5abefa71facb6ec0540926b1abc18e41b8e267121281af",
+    "renderer.js": "0fd24c79efc8c11ecd6acb650c257e054a5b521920bf64d6269a59cc0189e582",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "rdNvLUlJbvA0Kj8BT8bPRiLoeemzYbIIoCWuUoCyq4cmY9ptFdX1+jkxWLVxpF8/MBSHJYF399pY/7ea+G7nCg=="
+  "signature": "eCs9IIvirS4ay/vdm+8/07fOTqrOWEWoJTnvrYY4aNqSLWQNmF6ClIcRYZ4MHFLGqIwH559cBqhDK94LdtOMCA=="
 }

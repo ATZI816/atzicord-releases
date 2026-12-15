@@ -554,13 +554,21 @@
                     <div class="actions">
                         <button class="btn" id="startBtn">Install Atzicord</button>
                         <button class="btn ghost" id="dryBtn">Test run (no changes)</button>
+                        <button class="btn ghost" id="uninstallBtn">Uninstall Atzicord</button>
+                    </div>
+
+                    <div class="env" id="envAtziCard" style="display:none">
+                        <div class="row" id="envLeftover"></div>
+                    </div>
+
+                    <div class="env" id="envPhoenixCard" style="display:none">
+                        <div class="row" id="envPhoenix"></div>
                     </div>
 
                     <details class="adv">
                         <summary>Advanced options</summary>
                         <div class="opts">
                             <label class="opt"><input type="checkbox" id="optRebuild" /> Force rebuild from source</label>
-                            <label class="opt"><input type="checkbox" id="optUninstall" /> Uninstall / remove Atzicord</label>
                         </div>
                     </details>
 
@@ -729,6 +737,29 @@
             distRow.innerHTML = env.distReady
                 ? `Build files are <b>ready</b> — installation takes seconds.`
                 : `No build found — the installer will compile from source first (one-time).`;
+
+            // Atzicord found in old Discord version folders the current one doesn't run
+            const atziCard = $("envAtziCard");
+            if (env.anyAtzi) {
+                atziCard.style.display = "block";
+                const n = env.leftoverFolders?.length ?? 0;
+                $("envLeftover").innerHTML = n > 1
+                    ? `<span class="pill info">ATZICORD FILES FOUND</span> Atzicord is in <b>${n} Discord version folders</b> (Discord keeps old versions around for a while). The <b>Uninstall Atzicord</b> button cleans every one of them and puts Discord back to stock.`
+                    : `<span class="pill info">UNINSTALL READY</span> Atzicord is on this PC — the <b>Uninstall Atzicord</b> button removes it fully (Discord goes back to stock).`;
+            } else {
+                atziCard.style.display = "none";
+            }
+
+            // Discord's new packaged layout, which can't be modded yet
+            const phoenixCard = $("envPhoenixCard");
+            if (env.phoenix?.length) {
+                const versions = env.phoenix.map(p => escapeText(p.version)).join(", ");
+                phoenixCard.style.display = "block";
+                $("envPhoenix").innerHTML =
+                    `<span class="pill warn">NEW DISCORD LAYOUT</span> Discord's new "${versions}" (phoenix) build is on this PC. It has nothing to patch yet — if Discord switches to it, Atzicord pauses until it's supported (the classic build keeps working as fallback).`;
+            } else {
+                phoenixCard.style.display = "none";
+            }
         }
 
         function copyLogs() {
@@ -821,10 +852,10 @@
             }
             $("doneTitle").innerHTML = uninstall ? "Atzicord <em>removed</em>." : "Atzicord <em>installed</em>.";
             $("doneLead").textContent = uninstall
-                ? "Your Discord is back to stock. Re-run the installer anytime — made by atzi."
+                ? "Your Discord is back to stock (every version folder cleaned). Re-run the installer anytime — made by atzi."
                 : "Launch Discord and enjoy — made by atzi.";
             $("doneChannels").innerHTML = (s.installed || s.uninstalled).map((c, i) =>
-                `<span style="animation-delay:${.15 + i * .12}s">${(c.channel || "").toUpperCase()} patched</span>`).join("");
+                `<span style="animation-delay:${.15 + i * .12}s">${(c.channel || "").toUpperCase()} ${uninstall ? "back to stock" : "patched"}</span>`).join("");
             $("doneHint").style.display = (!uninstall && MODE === "user") ? "block" : "none";
             $("launchBtn").style.display = uninstall ? "none" : "inline-block";
             showPage("done");
@@ -849,13 +880,13 @@
 
         function getOpts() {
             return {
-                rebuild: $("optRebuild").checked,
-                uninstall: $("optUninstall").checked
+                rebuild: $("optRebuild").checked
             };
         }
 
         $("startBtn").onclick = () => begin(getOpts());
         $("dryBtn").onclick = () => begin({ ...getOpts(), dryRun: true });
+        $("uninstallBtn").onclick = () => begin({ uninstall: true });
         $("retryBtn").onclick = () => begin(getOpts());
         $("backBtn").onclick = () => { showPage("welcome"); loadEnv(); };
         $("copyLogsBtn").onclick = copyLogs;

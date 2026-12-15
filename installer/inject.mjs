@@ -113,10 +113,111 @@ export function findDiscordInstalls() {
     return found;
 }
 
+/*
+ * Discord's new packaged layout: "phoenix-VERSION" folders with a single ~500 MB Discord.exe and NO
+ * app.asar to patch. Nothing can be injected there (yet), so installers surface it honestly instead of
+ * pretending Discord is missing.
+ */
+export function detectPhoenixLayout() {
+    const found = [];
+    if (process.platform !== "win32") return found;
+    const local = process.env.LOCALAPPDATA ?? join(homedir(), "AppData", "Local");
+    const channels = [
+        { dir: "Discord", channel: "stable" },
+        { dir: "DiscordPTB", channel: "ptb" },
+        { dir: "DiscordCanary", channel: "canary" },
+        { dir: "DiscordDevelopment", channel: "development" }
+    ];
+    for (const { dir, channel } of channels) {
+        const base = join(local, dir);
+        if (!existsSync(base)) continue;
+        try {
+            for (const name of readdirSync(base, { withFileTypes: true })) {
+                if (name.isDirectory() && /^phoenix-/.test(name.name) && existsSync(join(base, name.name, "Discord.exe"))) {
+                    found.push({ channel, dir: join(base, name.name), version: name.name.replace(/^phoenix-/, "") });
+                }
+            }
+        } catch { /* unreadable */ }
+    }
+    return found;
+}
+
+/*
+ * EVERY app-VERSION folder per channel (newest first), not just the one Discord currently runs.
+ * Uninstall uses this so Atzicord remnants hiding in old version folders Discord left behind
+ * (a huge source of "I uninstalled it but it's still there" / "it came back") get cleaned too.
+ * Install stays on findDiscordInstalls() (newest only).
+ */
+export function findDiscordAllInstalls() {
+    if (process.platform !== "win32") return findDiscordInstalls();
+
+    const local = process.env.LOCALAPPDATA ?? join(homedir(), "AppData", "Local");
+    const channels = [
+        { dir: "Discord", channel: "stable" },
+        { dir: "DiscordPTB", channel: "ptb" },
+        { dir: "DiscordCanary", channel: "canary" },
+        { dir: "DiscordDevelopment", channel: "development" }
+    ];
+    const found = [];
+    const seen = new Set();
+
+    const push = (channel, resourcesDir) => {
+        if (seen.has(resourcesDir)) return;
+        if (!existsSync(join(resourcesDir, "app.asar")) && !existsSync(join(resourcesDir, "_app.asar"))) return;
+        seen.add(resourcesDir);
+        found.push({ channel, appDir: join(resourcesDir, ".."), resourcesDir, asar: join(resourcesDir, "app.asar"), exeHint: `${channel}` });
+    };
+
+    for (const { dir, channel } of channels) {
+        const base = join(local, dir);
+        if (!existsSync(base)) continue;
+        try {
+            const dirs = readdirSync(base, { withFileTypes: true })
+                .filter(d => d.isDirectory() && /^app-\d+(\.\d+)*$/.test(d.name))
+                .map(d => d.name)
+                .filter(name => ["app.asar", "_app.asar"].some(f => existsSync(join(base, name, "resources", f))))
+                .sort((a, b) => {
+                    const version = name => name.slice(4).split(".").map(Number);
+                    const [va, vb] = [version(a), version(b)];
+                    for (let i = 0; i < Math.max(va.length, vb.length); i++) {
+                        if ((vb[i] ?? 0) !== (va[i] ?? 0)) return (vb[i] ?? 0) - (va[i] ?? 0);
+                    }
+                    return 0;
+                });
+            for (const name of dirs) push(channel, join(base, name, "resources"));
+        } catch { /* unreadable */ }
+    }
+
+    if (process.env.ATZI_DISCORD_RESOURCES && existsSync(process.env.ATZI_DISCORD_RESOURCES)) {
+        push("env", process.env.ATZI_DISCORD_RESOURCES);
+    }
+
+    return found;
+}
+
 const PAYLOAD_DIR = "app";       // resources/app/        — Atzicord payload
 const BACKUP_ASAR = "_app.asar"; // resources/_app.asar   — vanilla asar, renamed
 const STUB_PKG = JSON.stringify({ name: "discord", main: "index.js" });
-const STUB_INDEX = "// Atzicord stub — made by atzi\nrequire(\"../app/patcher.js\");\n";
+/*
+ * The stub must never be able to crash Discord: if Atzicord's payload is missing or broken (an old
+ * update, a partial uninstall, antivirus quarantine), it falls back to booting vanilla Discord from
+ * _app.asar — the client always starts, and the installer can repair things later. This is the
+ * single biggest source of "it crashes and I have to reinstall" reports.
+ */
+const STUB_INDEX = `// Atzicord stub — made by atzi
+try { require("../app/patcher.js"); }
+catch (e) {
+    // Atzicord's files are missing or broken — boot plain Discord instead of crashing.
+    try {
+        const fs = require("fs"), path = require("path");
+        const vanilla = path.join(__dirname, "..", "${BACKUP_ASAR}");
+        const pkg = JSON.parse(fs.readFileSync(path.join(vanilla, "package.json"), "utf8"));
+        require.main.filename = path.join(vanilla, pkg.main);
+        require("electron").app.setAppPath(vanilla);
+        require(require.main.filename);
+    } catch (e2) { console.error("[Atzicord] could not start Atzicord or Discord", e, e2); }
+}
+`;
 const PAYLOAD_INDEX = "// Atzicord launcher — made by atzi\nrequire(\"./patcher.js\");\n";
 // source maps are only useful for debugging and are ~40 MB of the payload
 const SKIP_SUFFIXES = [".map"];
@@ -129,6 +230,25 @@ const kindOf = path => {
         return null;
     }
 };
+
+/*
+ * resources/app can belong to ANOTHER mod (Vencord injects the same way) — only remove a payload
+ * folder when its launcher actually says Atzicord.
+ */
+function isAtziPayloadDir(payloadDir) {
+    try {
+        const launcher = readFileSync(join(payloadDir, "index.js"), "utf8");
+        return /atzicord/i.test(launcher);
+    } catch {
+        // no index.js — check patcher.js for the Atzicord banner instead
+        try {
+            const patcher = readFileSync(join(payloadDir, "patcher.js"), "utf8");
+            return patcher.includes("[Atzicord]") || /atzicord/i.test(patcher.slice(0, 2000));
+        } catch {
+            return false;
+        }
+    }
+}
 
 /*
  * Other client mods (Vencord, Equicord, BetterDiscord, …) use the same trick: they rename Discord's
@@ -278,12 +398,45 @@ export function installInto(install, distDir, { dry = false } = {}) {
     return { steps, files, status: dry ? status : getStatus(install) };
 }
 
-/** Remove stub + payload and restore the vanilla app.asar. Idempotent. */
+/**
+ * Remove stub + payload and restore the vanilla app.asar. Idempotent.
+ *
+ * State-guarded: if ANOTHER mod is installed (its loader sits in app.asar and _app.asar is Discord's
+ * REAL files), the old code treated _app.asar as "just a copy" and deleted it — destroying the
+ * user's Discord install. Same for the "broken" state. Those are now left untouched; only the
+ * Atzicord payload folder (always ours) is cleaned out of them.
+ */
 export function uninstallFrom(install, { dry = false } = {}) {
     const steps = [];
     const payloadDir = join(install.resourcesDir, PAYLOAD_DIR);
     const backupPath = join(install.resourcesDir, BACKUP_ASAR);
     const asarKind = kindOf(install.asar);
+    const status = getStatus(install);
+
+    if (status === "othermod" || status === "broken") {
+        const which = status === "broken"
+            ? `Discord's original files are missing (${modLoaderName(backupPath) || "another mod"} replaced them)`
+            : `another client mod (${modLoaderName(install.asar) || "unknown"}) is installed`;
+        steps.push(`${which} — Discord's files were left untouched`);
+        if (existsSync(payloadDir) && isAtziPayloadDir(payloadDir)) {
+            steps.push(`removing leftover Atzicord ${PAYLOAD_DIR} payload only`);
+            if (!dry) rmSync(payloadDir, { recursive: true, force: true });
+        }
+        return steps;
+    }
+
+    if (status === "vanilla") {
+        // a leftover payload still wins over Discord's app.asar when Electron boots, so remove it too
+        if (existsSync(payloadDir) && isAtziPayloadDir(payloadDir)) {
+            steps.push("Discord is vanilla but an Atzicord payload folder was still loading — removing it");
+            if (!dry) rmSync(payloadDir, { recursive: true, force: true });
+        } else if (existsSync(payloadDir)) {
+            steps.push(`another mod's payload folder was left in place (not Atzicord's)`);
+        } else {
+            steps.push("Atzicord isn't installed here — nothing to do");
+        }
+        return steps;
+    }
 
     if (asarKind === "dir") {
         steps.push("removing app.asar stub folder");
@@ -322,11 +475,18 @@ if (process.argv[1] && (process.argv[1].endsWith("inject.mjs") || process.argv[1
     const repoRoot = process.cwd();
     const distDir = join(repoRoot, "dist", "desktop");
 
-    const installs = findDiscordInstalls()
+    // uninstall sweeps EVERY version folder; install targets the newest only
+    const installs = (command === "uninstall" ? findDiscordAllInstalls() : findDiscordInstalls())
         .filter(i => !channelFlag || i.channel === channelFlag);
 
     if (installs.length === 0) {
-        console.log(JSON.stringify({ ok: false, error: "No Discord installations found." }));
+        const phoenix = detectPhoenixLayout();
+        console.log(JSON.stringify({
+            ok: false,
+            error: phoenix.length
+                ? `No classic Discord installations found. Discord's new "${phoenix[0].version}" layout (phoenix) was detected — it can't be modded yet.`
+                : "No Discord installations found."
+        }));
         process.exit(1);
     }
 

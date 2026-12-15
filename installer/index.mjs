@@ -17,7 +17,7 @@ import { join, dirname } from "path";
 import { promisify } from "util";
 import { fileURLToPath } from "url";
 
-import { detectOtherMod, findDiscordInstalls, getStatus, installInto, isInjected, uninstallFrom } from "./inject.mjs";
+import { detectOtherMod, detectPhoenixLayout, findDiscordAllInstalls, findDiscordInstalls, getStatus, installInto, isInjected, uninstallFrom } from "./inject.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -179,9 +179,14 @@ async function pipeline({ uninstall = false, rebuild = false, dryRun = false } =
         // phase 1: locate
         state.phase = "Locating Discord installations…";
         setSubstep(0, "active");
-        const installs = findDiscordInstalls();
+        // uninstall sweeps EVERY version folder Discord left behind, so Atzicord can't linger in an
+        // old app-x.y.z after "uninstall" (Discord sometimes keeps old versions around for days)
+        const installs = uninstall ? findDiscordAllInstalls() : findDiscordInstalls();
         if (installs.length === 0) {
-            throw new Error("No Discord installations found. Install the Discord desktop app first (or set ATZI_DISCORD_RESOURCES).");
+            const phoenix = detectPhoenixLayout();
+            throw new Error(phoenix.length
+                ? `Discord's new "${phoenix[0].version}" layout (phoenix) was detected — it has no patchable app.asar, so Atzicord can't be ${uninstall ? "removed from" : "installed into"} it yet.`
+                : "No Discord installations found. Install the Discord desktop app first (or set ATZI_DISCORD_RESOURCES).");
         }
         for (const i of installs) log("ok", `found Discord ${i.channel} — ${i.resourcesDir}`);
         setSubstep(0, "done");
@@ -190,11 +195,13 @@ async function pipeline({ uninstall = false, rebuild = false, dryRun = false } =
             state.phase = "Removing Atzicord…";
             setSubstep(1, "active");
             await ensureDiscordClosed(dryRun);
+            const touchedChannels = new Set();
             for (const install of installs) {
                 const steps = uninstallFrom(install, { dry: dryRun });
                 for (const s of steps) log("ok", `${install.channel}: ${s}`);
-                state.uninstalled.push({ channel: install.channel });
+                touchedChannels.add(install.channel);
             }
+            for (const channel of touchedChannels) state.uninstalled.push({ channel });
             setSubstep(1, "done");
         } else {
             // phase 2: artifacts
@@ -297,13 +304,28 @@ const server = createServer(async (req, res) => {
                 otherMod: detectOtherMod(i)
             }));
         } catch { }
+        // Atzicord traces in OTHER version folders (old app-x.y.z dirs Discord keeps around) —
+        // the Uninstall button must show even when the version Discord currently runs looks vanilla
+        let leftoverFolders = [];
+        try {
+            leftoverFolders = findDiscordAllInstalls()
+                .filter(i => {
+                    const s = getStatus(i);
+                    return (s !== "vanilla" && s !== "othermod" && s !== "broken") || isInjected(i);
+                })
+                .map(i => i.appDir);
+        } catch { }
         const running = await runningDiscordImages();
+        const phoenix = detectPhoenixLayout();
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify({
             ok: true,
             installs,
             discordRunning: running,
-            distReady: existsSync(join(DIST_DIR, "patcher.js"))
+            distReady: existsSync(join(DIST_DIR, "patcher.js")),
+            anyAtzi: leftoverFolders.length > 0 || installs.some(i => i.injected || i.status === "legacy" || i.status === "partial"),
+            leftoverFolders,
+            phoenix
         }));
         return;
     }
