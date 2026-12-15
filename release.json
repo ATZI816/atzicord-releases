@@ -1,19 +1,19 @@
 {
-  "version": "1.0.19",
-  "tag": "v1.0.19",
-  "title": "Atzicord 1.0.19 - GhostVC, Friends Cleaner, DuckDuckGo private search, fake state icons",
-  "notes": "Three new plugins (all opt-in): GhostVC instantly disconnects or deafens you when specific people come online; Friends Cleaner GCs your friend list by last DM activity; the private search window now defaults to DuckDuckGo with Brave and Startpage options. Fake Mute/Deafen now show Discord's real icons on your own screen too.",
+  "version": "1.0.20",
+  "tag": "v1.0.20",
+  "title": "Atzicord 1.0.20 - hotfix: Fake Deafen crash and send fix",
+  "notes": "Fixes the 1.0.19 crash for Fake Mute/Deafen users and restores the fake state reaching other people. Verified live against the voice server.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "1ae71ba1d11ab6b88001ef99363df69f84549476ad6737817ff5e016c0560ffd",
+    "patcher.js": "9e2c454c7a8e89da8d5d538579789875b00b20c40c4dd381ab74b99a435e3cc2",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "00828850c56bed69b3e4367e8f18ed058100664d7ae25fa623842f4fb493ff11",
+    "preload.js": "58af69c01681ed7ffa7798242d758ae5abc98304c38ee6375ad6ff5362907db6",
     "renderer.css": "84e330fe775a24b16cd61e34933614674b0db950a0d1db790389fa33e4820a0d",
-    "renderer.js": "88066aff7b919ca7aeb80159f0a01c3eaaa85056efaf1e6f8f3a61d9c61c607d",
+    "renderer.js": "43b9138b00e4fb178eef80489df348c3d1d8a67e9cbc8601a9369d97a44800b5",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "S23ElIZr8yNA29DKlOCrglEvT9+Ks9et0kuuh19WFpvatZgeCthcy0rshFanSJI4awLvdpp4IgEWJOlZT0ZqCA=="
+  "signature": "4mySnmbNSWemMx0aHD+H7pscauqjNZKb3QAGWjAfLQfkSK/Iyv86RZLLe+ytH4cG/aYeMntOEGkzh+BqEpReBw=="
 }
