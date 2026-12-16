@@ -1,19 +1,19 @@
 {
-  "version": "1.0.21",
-  "tag": "v1.0.21",
-  "title": "Atzicord 1.0.21: AtziCrypt, QuestOrbs, 20 new plugins, new badges",
-  "notes": "The big overnight update. AtziCrypt: end-to-end club-encrypted messages readable only on Atzicord (PC + mobile). QuestOrbs + GameBadgeBooster: farm real Orbs and Game Time/Variety badges. New badges to spoof: The Void 10-tier ladder, tiered Gifting, Last Meadow. 20 new plugins: VoiceLeveler, StreamZoomFill, VCTextNotif, PrevNames, SelfDestruct, ReactionLogger, TypingIndicators, SaveProfile, StatusCountdown, FreeFav, BigFileUpload, PluginHub, FastRender (makes Discord faster), EmbedFix, ShowAllBadges, CopyMentions, WpmTracker, AutoChannelSidebar, LayoutFixer, Greentext, DoubleEmoji. Animated avatar support. Everything new is default-off and event-driven - zero idle cost on low-end PCs.",
+  "version": "1.0.22",
+  "tag": "v1.0.22",
+  "title": "Atzicord 1.0.22: 50 new plugins, AtziAI, troll arsenal, 2x RAM optimization",
+  "notes": "The mega update. Built from commit 324c0c9 (bundle-crash fix included).\n\n~50 NEW PLUGINS: LocalPin (private pins), SecretGuard (blocks sending your token/passwords), MoarConfirm (confirm before ban/kick/delete), AutoSpoilerAttachments, DeadnameFixer, PersistMessageDrafts (drafts survive restarts), EditMessageAttachments, AlwaysAudioFiles, NormalizeNames, SelectableBios, FriendsExporter, ChatBubbles (iMessage style), RadialStatus, CustomEffects, TwitchEmotes, LoginSound, BetterSilentLeave, DefaultServerSettings, Reminder (/remind), OnlineFriendCount, TimedLightDarkMode, PowerSync, RoleColorContrast, FirstMessage, FileSizeOnPicker, ImageToClipboard, FolderCollapse, NewMemberBadge, HighlightOwnMessages, NoBuiltInCommands, SendButton, HideExtras, ChannelTyping, MessageHeaderAvatar, CustomNameFormat, BANger, SendSounds, RandomFact, TextReact, Oneko, MinimalCallBar, OpenInMpv, ConfirmCalls, MuteAllVoice, PlayTimeTracker, GrammarNazi, ProxySupport, JoinAsLurker, WebhookManager, SnowflakeTools, Fucklytics (telemetry blocker), CakeDay.\n\nAtziAI: local AI chat rebuilt (Nightcord-style UI) - bring your own OpenAI/Anthropic/Groq API key for smart models, or use free local Ollama with one-click install.\n\nPERFORMANCE: memory optimization now ON by default - Discord uses about HALF the RAM (3GB down to ~1.5GB measured) and stays stable over days. Aggressive preset available in AtzicordPerf settings.\n\nPlus: ReviewDB upgrades (votes, server reviews), 10,000+ community badges in Badge Studio, new LarpCord badges (App Premium, bot badges), and the troll menu arsenal (instant sounds anywhere, emoji rain, screen shake, barrel roll, ghost typing, fake calls). Troll features are atzi-only - you receive the fun, you can opt out in AtziAccess settings.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "22be34f62d49607b97b2b8bdb01b7a4eb8a51f421a07d5dbcd2c47274767bf5c",
+    "patcher.js": "d3bc37e3aceebc7527f374ead49bc39e1bf866690004dcbbe96ea7564ad5e9fc",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "ce3981c63dac6894411f4a76146a4d89ead5fbfa6a14b438592456872138a783",
-    "renderer.css": "6576346e82e9c776247ef24a3e633ed12cb948ac92636582059d29bd31875b1f",
-    "renderer.js": "d9f71574525102832296e2cdd22f3b443412be20fbf6e3c843c8a7aea966c960",
+    "preload.js": "8872199dd61f28f14e90f83f7804a64b042f7cbc4c5947d1986caf5c4c624867",
+    "renderer.css": "1a52ef481b525898807199263a797e045efd462cf6a3547d0c1d17afe4d951ed",
+    "renderer.js": "221e406639ad13259535878e782c648cc5d15eea6a44b74986f27153591b49b3",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "VEhBkqIpVm8ueCiXoDP1JtvlxmUZPgyJANuRgbwFmMJ/VggXkD0vXKA6yik7h6EWoEXse0berUvnfG5rE71CAw=="
+  "signature": "1090zOeRVxrrkG42WmXDk9biAJHU/+jmvi5IDKPMNLZzh7enYm4UhX0sH2F76tUvhaHhtnn0QMBo6fZn8sOSAQ=="
 }
