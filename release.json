@@ -1,19 +1,19 @@
 {
-  "version": "1.0.25",
-  "tag": "v1.0.25",
-  "title": "Atzicord 1.0.25: the real Nitro gift",
-  "notes": "Built from commit 3548e7c.\n\nTHE FAKE NITRO GIFT IS NOW THE REAL ONE: the gift prank renders through Discord's own gift embed pipeline - the real Nitro store art and Wumpus, the real countdown, and the real Accept button. Clicking Accept spins like a real redeem and then shows Discord's own 'this gift link is no longer active' card. It arrives as a local-only message from a real friend in your DMs and cleans itself up.\n\nEverything else stays: pixel-perfect fake call with the unanswerable option, clean troll endings, 50+ plugins, AtziAI, half-RAM optimization.",
+  "version": "1.0.26",
+  "tag": "v1.0.26",
+  "title": "Atzicord 1.0.26: chaos pranks",
+  "notes": "New pranks from atzi: physics mode, gravity, drunk mode, deep fried, Comic Sans, UwU mode, everyone-is-atzi, phantom typing, and combos. Everything stays on your screen and undoes itself.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "5c9793b24a0376c2d4d5298d83a252c69a30b27097540fc25946caef0f07e9c1",
+    "patcher.js": "beaea0454f7865541ff655d0442e46fbcce8dd5abe3f29400d1fb6ca6193113d",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "e344efd5619a5de9799badda5158c97985e22b5d82ec6e202aadd527b9e1e523",
+    "preload.js": "f85913747b62ce42537b430e95add13ff956f02517b17de7467ca7e4aa83483b",
     "renderer.css": "1a52ef481b525898807199263a797e045efd462cf6a3547d0c1d17afe4d951ed",
-    "renderer.js": "ce39c1a329e3a42074e81588629fb83f73b9286cc5a03d259f610b978784d37f",
+    "renderer.js": "9170cd54b0bbbcdc884b30ee3b1b7193e6ac3925462340763efc0b28304653a7",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "YiAcozEGdKqIXU2aHz8hEVIA2UXgyBkMv4p8yMgLljONbqRi3FNDstasbzZK0EgC1chDsnRR71Fb4sovHddNAg=="
+  "signature": "faFkRStEmyPnOnoH+DSZxLfvCmNeCNUJAYYJ7zUZGvGtLZv9Am2ikFk01an9mgIxmzuF+xvZ81AfyzMJB4blAQ=="
 }
