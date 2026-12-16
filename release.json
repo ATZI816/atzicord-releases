@@ -1,19 +1,19 @@
 {
-  "version": "1.0.24",
-  "tag": "v1.0.24",
-  "title": "Atzicord 1.0.24: cleaner troll endings + unanswerable calls",
-  "notes": "Built from commit 455b9e2.\n\nTROLL ENDINGS, CLEANED UP: the 'You got ATZI'D' reveal is now optional (off by default). Pranks just end realistically - the fake call connects and is gone, the fake crash recovers, the Nitro gift vanishes.\n\nUNANSWERABLE CALLS: the fake call can now ignore Join Call for up to 45 seconds - they click, nothing happens, it just keeps ringing.\n\nEverything else stays: pixel-perfect fake call, 50+ plugins, AtziAI, half-RAM optimization.",
+  "version": "1.0.25",
+  "tag": "v1.0.25",
+  "title": "Atzicord 1.0.25: the real Nitro gift",
+  "notes": "Built from commit 3548e7c.\n\nTHE FAKE NITRO GIFT IS NOW THE REAL ONE: the gift prank renders through Discord's own gift embed pipeline - the real Nitro store art and Wumpus, the real countdown, and the real Accept button. Clicking Accept spins like a real redeem and then shows Discord's own 'this gift link is no longer active' card. It arrives as a local-only message from a real friend in your DMs and cleans itself up.\n\nEverything else stays: pixel-perfect fake call with the unanswerable option, clean troll endings, 50+ plugins, AtziAI, half-RAM optimization.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "df3015292350a3b0862828eb1e9bc845406264cf80a3fee4e7cbe9d17c0d775e",
+    "patcher.js": "5c9793b24a0376c2d4d5298d83a252c69a30b27097540fc25946caef0f07e9c1",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "18bb05e5a1938807e11306ff2bece56cab7b868a3c67b753e9a946bf869439f3",
+    "preload.js": "e344efd5619a5de9799badda5158c97985e22b5d82ec6e202aadd527b9e1e523",
     "renderer.css": "1a52ef481b525898807199263a797e045efd462cf6a3547d0c1d17afe4d951ed",
-    "renderer.js": "288963d6f569d7cc02476e9bb9e73269957a7ac5af134db6d3f630a2efc47d82",
+    "renderer.js": "ce39c1a329e3a42074e81588629fb83f73b9286cc5a03d259f610b978784d37f",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "wgrBQOSvO9gsC4YA4GY42+O8AVxSCUriMxt8ZlKeb4iJnUlx8Pz0LjCn0HOpkUS+yIRDXusp2EvVDR+yjKrEDQ=="
+  "signature": "YiAcozEGdKqIXU2aHz8hEVIA2UXgyBkMv4p8yMgLljONbqRi3FNDstasbzZK0EgC1chDsnRR71Fb4sovHddNAg=="
 }
