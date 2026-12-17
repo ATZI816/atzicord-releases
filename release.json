@@ -1,19 +1,19 @@
 {
-  "version": "1.0.27",
-  "tag": "v1.0.27",
-  "title": "Atzicord 1.0.27: pranks wait for you",
-  "notes": "Visual pranks now wait until you're actually looking at Discord, so you never miss one. Sounds and fake calls still arrive right away.",
+  "version": "1.0.28",
+  "tag": "v1.0.28",
+  "title": "Atzicord 1.0.28: way faster",
+  "notes": "Big performance fix: Discord no longer burns a CPU core in the background, and clicking around is smooth again. Pranks also wait until you're looking at Discord (from 1.0.27).",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "5e49c3e887432bba9a9e2b40b5f1d61169d364c9d439f6a3b4088ea1e1bc86e0",
+    "patcher.js": "c47d28bfb69ac4fefceb164b03f2bb1b7b261f4fef8e704f0f0b2173cb34b443",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "71c90a7ddc36f67ec8fe7a0d65e6d24d3c8c92d2df9ec5ab5918dc8508aee0c9",
-    "renderer.css": "1a52ef481b525898807199263a797e045efd462cf6a3547d0c1d17afe4d951ed",
-    "renderer.js": "8e31116ef1c74745a577ff0181ccaf9955726b04ccbf36185aeb66b051a1aa3c",
+    "preload.js": "2fe38cc183c8515e6a2d3a1827c40dfd9eed8ce71c7b8306dfb11e808a2caceb",
+    "renderer.css": "3d0a94371bcde628733a5ec173cdc986871d423790bfdc3d0e734f5fed7c23ee",
+    "renderer.js": "229762f856b8b11ffdd353d174372da514f290d7611688427aeb279264f7ae44",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "Jk6YUmboZekNz2vWIBkBxrXjzwaz4aLodDwybJdCUdF5drt3DhRctHyoxEHihWk9Rcrybp8yYYT2+PFbY/P4Dg=="
+  "signature": "HadwIT/JuSGaYetxIBQoNX+A8wJVr7Qparhg0naY7HMddNyxQO8OqsezWGJ5lDH4LYPI9bOK/AkVNyuMmjunAQ=="
 }
