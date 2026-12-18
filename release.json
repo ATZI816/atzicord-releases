@@ -1,19 +1,19 @@
 {
-  "version": "1.0.28",
-  "tag": "v1.0.28",
-  "title": "Atzicord 1.0.28: way faster",
-  "notes": "Big performance fix: Discord no longer burns a CPU core in the background, and clicking around is smooth again. Pranks also wait until you're looking at Discord (from 1.0.27).",
+  "version": "1.0.29",
+  "tag": "v1.0.29",
+  "title": "Atzicord 1.0.29: updates that actually land",
+  "notes": "Auto-update fixed: it silently failed on Windows whenever a file was in use, so builds stopped arriving - now unchanged files are left alone, failed updates show a notice with an Update button, and the update reminder asks once per session instead of once ever. New prank kinds also show emoji rain on builds that don't know them yet instead of nothing.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "c47d28bfb69ac4fefceb164b03f2bb1b7b261f4fef8e704f0f0b2173cb34b443",
+    "patcher.js": "8acd71b3c77cb0aa43bd2bd49da368b61c6f47c65c47723954f343be801b2f6c",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "2fe38cc183c8515e6a2d3a1827c40dfd9eed8ce71c7b8306dfb11e808a2caceb",
+    "preload.js": "5c866ca55d73c23ccd1bd2ea865e51194e69d6b878cf3720b8c2eda12614b321",
     "renderer.css": "3d0a94371bcde628733a5ec173cdc986871d423790bfdc3d0e734f5fed7c23ee",
-    "renderer.js": "229762f856b8b11ffdd353d174372da514f290d7611688427aeb279264f7ae44",
+    "renderer.js": "2477cb2295d37b8e5ba43e70a4d38448585b14c0f415033e4cfa1b94eac234b2",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "HadwIT/JuSGaYetxIBQoNX+A8wJVr7Qparhg0naY7HMddNyxQO8OqsezWGJ5lDH4LYPI9bOK/AkVNyuMmjunAQ=="
+  "signature": "nSlcM9Nmu0PdGC1bKkWq/G0xpJhN5KDE8rYlZLDhtG9ON0p2mtVV7k+BudAJzJIjKgUgwZS145v8ARkUZlVKDw=="
 }
