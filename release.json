@@ -1,19 +1,19 @@
 {
-  "version": "1.0.31",
-  "tag": "v1.0.31",
-  "title": "Atzicord 1.0.31: instant delivery",
-  "notes": "Announcements and pranks from atzi now arrive within a second or two instead of up to a couple of minutes.",
+  "version": "1.0.32",
+  "tag": "v1.0.32",
+  "title": "Atzicord 1.0.32: instant delivery, fixed",
+  "notes": "Pranks and announcements from atzi now really arrive within a few seconds. The last version's instant delivery was being blocked, so they could take 10 minutes or more.",
   "files": {
     "package.json": "ca13d54546e68c97e98c12faa18081181e8b698375f5db416e07070b290c2a32",
     "patcher.css": "e8e619b7c37f4e4f26faaf9030a2c9cb85c7c25a47595a91f247130b908cca51",
-    "patcher.js": "cde5620ea9638c578ccc63f363d572fc83a1218db9c8beacbd9eaa273ff92840",
+    "patcher.js": "93e07938d2071182a32eeec8ebcbe882bf38888c8c2395e7788903b1cfb4f4c5",
     "patcher.js.LEGAL.txt": "55e1e0c5bad34aa2d5aebaa3a9588a595ad4e9d59cc5afb7d2a0dadf23a59aba",
-    "preload.js": "7db3fbc0191cb391cb3db824da950f7d97f1a0724ccbaa2bf9aa57bbf4fcaf4b",
+    "preload.js": "f432bd160e3aa5e2d5a522696f7882b7b76e8a2f05a89269005e36ed67b55216",
     "renderer.css": "e8cb8d6a8a542a3fa6ea57a90c6550f80a8c447b8bb42cc2501d11ac19d4f239",
-    "renderer.js": "c209e9dc7608c334345bb5cbc535b3eacad3e7305cb0fbe66d9e1e66ead7aaaf",
+    "renderer.js": "f583e30f8ea3c0025da3242a427038ed49cef9383d85ea6e8da1f802c8637112",
     "renderer.js.LEGAL.txt": "775101ae44d01fd8ab1fb06a663796169972dc60dcf3d89960fb8605bdc1e836",
     "stereo-discord_voice.node": "e0dfcd5ef3ef0c2ac8042204be8758e109035c62dfe1ff1465c7697fbf7503e3",
     "stereo-index.js": "656a4307555ebb6bc3922f8cd14c5f7e6deb8472c262117e71db9ca6a334ca81"
   },
-  "signature": "0l+2/K6looVPKlTwQJ7u6T+H6yu1EgISvTzoSgc3Il7sBV0vgoI7wkTOvKbOCyTgjIOUH4yPE1bzH79SmQl9AA=="
+  "signature": "oegz75yBY23IPBatlF60SJOvUr5XiDI0I2eqrSSDFsI9E4p6LbwgZqvBfsmTHu2+D3XKq+d0kFw4YvolbKHaAQ=="
 }
