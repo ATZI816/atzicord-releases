@@ -1,6 +1,6 @@
 {
     "name": "atzicord",
-    "version": "1.0.33",
+    "version": "1.0.34",
     "private": true,
     "description": "Ready-to-install Atzicord build. Run START-INSTALLER.bat."
 }
